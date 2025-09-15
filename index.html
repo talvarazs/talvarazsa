@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erzsébet Tálvarázsa</title>
+<style>
+body { font-family: Arial, sans-serif; background-color:#fff8f0; margin:0; padding:0; }
+header { background-color:#d35400; color:white; text-align:center; padding:30px 20px; }
+header h1 { margin:0; font-size:2.5em; }
+header p { font-size:1.2em; margin-top:10px; }
+main { max-width:900px; margin:20px auto; padding:0 20px; }
+section { margin-bottom:40px; }
+h2 { color:#d35400; margin-bottom:15px; }
+.menu-item { display:flex; flex-wrap:wrap; margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:15px; }
+.menu-item img { width:200px; height:150px; object-fit:cover; border-radius:10px; margin-right:20px; }
+.menu-item div { flex:1; }
+label { display:block; margin:5px 0; }
+select, input[type="text"], textarea, button { width:100%; padding:8px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; }
+button { background-color:#d35400; color:white; border:none; cursor:pointer; font-size:1em; }
+button:hover { background-color:#e67e22; }
+.order-summary { background-color:#fdf2e9; padding:15px; border-radius:10px; margin-top:20px; }
+footer { text-align:center; padding:20px; background-color:#f0e6e0; color:#555; }
+.price { font-weight:bold; color:#d35400; }
+</style>
+</head>
+<body>
+<header>
+<h1>Erzsébet Tálvarázsa</h1>
+<p>Budapesten, Kispesten ingyenes a kiszállítás!</p>
+</header>
+<main>
+<section id="menu">
+<h2>Rendelhető ételek</h2>
+
+<div class="menu-item">
+<img src="images/rantott_hus.jpg" alt="Rántott hús">
+<div>
+<h3>Rántott hús</h3>
+<p>Kis tál: <span class="price">1500 Ft</span> | Nagy tál: <span class="price">2200 Ft</span></p>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="images/rantott_sajt.jpg" alt="Rántott sajt">
+<div>
+<h3>Rántott sajt</h3>
+<p>Kis tál: <span class="price">1400 Ft</span> | Nagy tál: <span class="price">2100 Ft</span></p>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="images/toltott_kaposzta.jpg" alt="Szabolcsi töltött káposzta">
+<div>
+<h3>Szabolcsi töltött káposzta</h3>
+<p>Kis tál: <span class="price">1600 Ft</span> | Nagy tál: <span class="price">2300 Ft</span></p>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="images/gyros.jpg" alt="Gyros">
+<div>
+<h3>Gyros</h3>
+<p>Tál: <span class="price">1800 Ft</span> | Pitában: <span class="price">1200 Ft</span></p>
+</div>
+</div>
+</section>
+
+<section id="order">
+<h2>Rendelés leadása</h2>
+<form id="orderForm">
+<label for="name">Név:</label>
+<input type="text" id="name" required>
+
+<label for="meal">Étel:</label>
+<select id="meal" required>
+<option value="">--Válassz--</option>
+<option value="Rántott hús">Rántott hús</option>
+<option value="Rántott sajt">Rántott sajt</option>
+<option value="Szabolcsi töltött káposzta">Szabolcsi töltött káposzta</option>
+<option value="Gyros">Gyros</option>
+</select>
+
+<label for="size">Méret:</label>
+<select id="size" required>
+<option value="">--Válassz--</option>
+<option value="Kis tál">Kis tál</option>
+<option value="Nagy tál">Nagy tál</option>
+<option value="Pitában (csak gyros)">Pitában (csak gyros)</option>
+</select>
+
+<label for="side">Köret:</label>
+<select id="side" required>
+<option value="">--Válassz--</option>
+<option value="Sült krumpli">Sült krumpli</option>
+<option value="Rizs">Rizs</option>
+<option value="Vajas krumpli">Vajas krumpli</option>
+<option value="Saláta">Saláta</option>
+<option value="Párolt zöldség">Párolt zöldség</option>
+</select>
+
+<label for="extra">Extra megjegyzés:</label>
+<textarea id="extra" rows="3" placeholder="Pl.: fokhagymás szósz, extra csípős"></textarea>
+
+<button type="submit">Rendelés összegzése</button>
+<button type="button" id="sendEmail" style="display:none; margin-top:10px;">E-mail küldése</button>
+</form>
+
+<div id="summary" class="order-summary" style="display:none;">
+<h3>Rendelés összegzés</h3>
+<p id="summaryText"></p>
+<p>Küldje el rendelését e-mailben a <strong>talvarazsaerzsebet@gmail.com</strong> címre, vagy Facebookon a <strong>Varázs tál</strong> oldalon.</p>
+</div>
+</section>
+</main>
+
+<footer>
+&copy; 2025 Erzsébet Tálvarázsa | Budapest, Kispest | Ingyenes kiszállítás Kispesten
+</footer>
+
+<script>
+const form = document.getElementById('orderForm');
+const summary = document.getElementById('summary');
+const summaryText = document.getElementById('summaryText');
+const sendEmailBtn = document.getElementById('sendEmail');
+
+form.addEventListener('submit', function(e){
+e.preventDefault();
+const name = document.getElementById('name').value;
+const meal = document.getElementById('meal').value;
+const size = document.getElementById('size').value;
+const side = document.getElementById('side').value;
+const extra = document.getElementById('extra').value;
+
+let text = `Név: ${name}\nÉtel: ${meal}\nMéret: ${size}\nKöret: ${side}`;
+if(extra) text += `\nExtra: ${extra}`;
+
+summaryText.innerText = text;
+summary.style.display = 'block';
+sendEmailBtn.style.display = 'inline-block';
+
+sendEmailBtn.onclick = function() {
+const subject = encodeURIComponent("Rendelés - Erzsébet Tálvarázsa");
+const body = encodeURIComponent(text);
+window.location.href = `mailto:talvarazsaerzsebet@gmail.com?subject=${subject}&body=${body}`;
+};
+});
+</script>
+</body>
+</html>
